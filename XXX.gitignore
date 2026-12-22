@@ -1,0 +1,14 @@
+# Secrets
+.env
+*.pem
+*.key
+
+# Temporary files
+*.tmp
+*.log
+
+# Editor settings
+.vscode/
+
+# Build output
+build/output/
