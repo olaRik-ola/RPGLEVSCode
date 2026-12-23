@@ -5,8 +5,8 @@ ctl-opt dftactgrp(*no);
 dcl-s customerId int(10);
 dcl-s customerName char(30);
 
-customerId = 2033;
-customerName = 'OLA33';
+customerId = 2034;
+customerName = 'OLA34';
 
 dsply ('Customer ID: ' + %char(customerId));
 dsply ('Customer: ' + %trim(customerName));
