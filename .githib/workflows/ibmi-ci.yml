@@ -1,0 +1,47 @@
+
+name: IBM i CUSTINQ CI
+
+on:
+  push:
+    branches:
+      - main
+      - 'feature/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: custinq-ibmi-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Compile RPGLE on IBM i
+
+    runs-on: [self-hosted, linux, x64, ibmi-network]
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install IBM i CI utility
+        run: npm install -g @ibm/ibmi-ci
+
+      - name: Upload and compile RPGLE
+        env:
+          IBMI_HOST: ${{ secrets.IBMI_HOST }}
+          IBMI_USER: ${{ secrets.IBMI_USER }}
+          IBMI_PASSWORD: ${{ secrets.IBMI_PASSWORD }}
+          IBMI_SSH_PORT: ${{ secrets.IBMI_SSH_PORT }}
+
+        run: |
+          ici \
+            --rcwd "/home/ci-build/CUSTINQ/${GITHUB_RUN_ID}" \
+            --push "src" \
+            --cl "CRTBNDRPG PGM(DEVLIB/CUSTINQCI) SRCSTMF('/home/ci-build/CUSTINQ/${GITHUB_RUN_ID}/src/CUSTINQ.RPGLE') DBGVIEW(*SOURCE)"
